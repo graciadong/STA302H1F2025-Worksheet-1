@@ -1,0 +1,216 @@
+---
+title: "Module 1 Worksheet"
+author: "Prepared by: Katherine Daignault and the STA302H1 Fall 2025 Teaching Team"
+output: pdf_document
+geometry: margin=0.5in
+urlcolor: blue
+---
+## Worksheet Information
+**Goal of the worksheet:**  
+  
+The Module 1 worksheet is an opportunity to practice fitting simple linear models in R, while developing a deeper understanding of how to read the model output and interpret the values in different situations. It will reinforce what it means for the model to be *linear*. By completing this worksheet, each student will be developing the skills to achieve the following weekly learning objectives:
+\begin{itemize}
+  \item Correctly interpret the estimated coefficients of a simple linear model in the context of the dataset.
+  \item Apply simple linear models on various datasets using R statistical software.
+\end{itemize}
+This worksheet, is **important practice for completing questions on the term test and final exam, and for your final project**.
+  
+\
+**Preparation assumed:**  
+  
+For hybrid sections: As part of the flipped design of the course, it is assumed that each student is attending class having completed the following pre-class preparation:
+\begin{itemize}
+  \item Watched the Module 1 Videos, attempted the Pre-Class Quiz, and accessed the code provided \href{https://q.utoronto.ca/courses/404559/pages/guided-practice-for-module-1-simple-linear-regression-models-and-basics}{(Guided Practice)}
+  \item (Optionally) attempted the corresponding \href{https://rconnect.utstat.utoronto.ca/content/75a94e80-a237-4689-b199-ff0921a9678a}{LearnR module}
+  \item Time will be given to you during the in-person meeting time to complete this worksheet.
+\end{itemize}
+
+For in person sections: 
+\begin{itemize}
+\item Please complete this worksheet after attending your in-person lectures for each week. If you did not attend class, please review the annotated slides posted on Quercus which will be posted on the \href{https://q.utoronto.ca/courses/404559/pages/module-1-resources-course-introduction-and-simple-linear-regression}{Module 1 Quercus Page}.
+\item It is also recommended that you attempt the corresponding \href{https://rconnect.utstat.utoronto.ca/content/75a94e80-a237-4689-b199-ff0921a9678a}{LearnR module}, or have it open as a reference.
+\item Additional R/Coding resources are linked \href{https://q.utoronto.ca/courses/404559/pages/general-resources}{here}.
+\end{itemize}
+
+\
+**How to complete this worksheet:**  
+  
+\begin{itemize}
+  \item Students may work and discuss this worksheet in small groups of 2-3 if desired. However {\bf each student} must submit their worksheet to MarkUs to receive their completion credit. Each student most work on their {\bf own copy} of the assignment.
+  \item All the code and course knowledge needed to complete this worksheet has been provided in the class materials. It may help to have these open while working on this document.
+  \item Follow the instructions provided in each question to complete the code.
+  \item DO NOT change the names of the variables that store your final answers.
+  \item When in doubt about a question in the worksheet or your code, ask a TA or the instructor during office hours or on the discussion board.
+\end{itemize}
+  
+\
+**Steps for submitting to MarkUs:**  
+
+\begin{enumerate}
+  \item Go to \href{https://markus.teach.cs.toronto.edu/markus}{MarkUs} and log in using your UofT credentials.
+  \item Select Worksheet 1 from the assignment list.
+  \item Under Submissions, upload your Rmd file and select the file name from the list.
+  \item Go to Automated Testing and select Run Tests to check your worksheet answers.
+  \item You can submit as many times as you want, but only your latest submission before the deadline will be counted. 
+    \item It is recommended you submit your file to \href{https://markus.teach.cs.toronto.edu/markus}{MarkUs} after you complete each activity to check your answers before moving on. You can submit multiple times to check your work, as your autograding tokens regenerate over time. 
+\end{enumerate}
+
+
+## What to do if a test fails on MarkUs
+
+\begin{enumerate}
+  \item Don't panic. Your work won't really be graded until the deadline, so start early to make sure you have lots of time to resolve issues before the deadline.
+  \item Read the message to get hints about what the problem is. For example "variable X not present" means that you may have a typo in your variable name.
+  \item Search on the discussion board to see if other classmates have encountered a similar error (and if not, consider posting a screenshot of the error message).
+  \item Come to TA or instructor office hours with your issue.
+\end{enumerate}
+
+**The due date for MarkUs Worksheet 1 is Tuesday, September 9, at 11:59pm**  
+
+\newpage
+## ACTIVITY 1) 
+
+### 1a) Load the dataset and explore
+
+Load in the dataset `magazines.csv` into R. By summarizing your data using `str()`, answer the following questions:
+\begin{enumerate}
+  \item How many observations/rows does the `magazines` dataset have?
+  \item How many variables are in the data?
+  \item Which column number stores unique names for each observation?
+\end{enumerate}
+In the code below, replace `NULL` with your numerical answer for each question. Do NOT change the variable names, otherwise the autograder will not work. 
+
+```{r}
+data <- read.csv("magazines.csv", header=T)
+# summarize your dataset using str(data)
+
+# How many observations does the `magazines` data have?
+number_of_observations <- NULL
+
+# How many variables are in the data?
+number_of_variables <- NULL
+
+# Which variable/column uniquely identifies each observation?
+identifier_column <- NULL
+```
+
+### 1b) Fit a Simple Linear Model
+
+Next, fit a linear model using the `lm()` function where the variable AdRevenue is the response and AdPages is the predictor. Your code should have the format `lm(y ~ x, data = data)`, where you replace y and x with the variable names as written above.  
+\
+Display the estimated coefficients from your model using the name `model1` and replace `NULL` with the value of the intercept and slope rounded to the nearest integer.
+
+```{r}
+# Fit a linear model using response AdRevenue and predictor AdPages
+model1 <- NULL
+
+# What is the value of the intercept (round to nearest integer)?
+intercept_model1 <- NULL
+
+# What is the value of the slope (round to nearest integer)?
+slope_model1 <- NULL
+```
+
+
+\newpage
+## ACTIVITY 2) 
+
+### 2a) Adjust model for skewed predictor
+
+We see below that our predictor AdPages (run the code chunk to display plot) is highly skewed. If we wished to address this, we could transform this predictor to make the distribution less skewed (this will connect with some Module 3 and 4 content later on).
+
+```{r, fig.width=2.5, fig.height=2.5, fig.align='center'}
+hist(data$AdPages, xlab="Ad Pages", main="Histogram of Ad Pages")
+```
+
+We can use Least Squares Estimation to fit a simple linear model with a transformed predictor. To do this in R, follow these steps: 
+\begin{enumerate}
+  \item For \texttt{lnAdPages}, take the natural logarithm of \texttt{AdPages} using the \texttt{log()} function, which by default takes the ln of the variable. Replace \texttt{NULL} with this transformed predictor.
+  \item In \texttt{model2}, replace \texttt{NULL} with a simple linear model with \texttt{lnAdPages} as your predictor and response \texttt{AdRevenue}.
+  \item replace \texttt{NULL} with the estimated slope from the model output, rounded to the nearest integer.
+\end{enumerate}
+
+```{r}
+# transform data$AdPages using a log function
+lnAdPages <- NULL
+
+# fit a simple linear model with predictor lnAdpages and response AdRevenue
+model2 <- NULL
+
+# what is the slope estimated by model2 (round to nearest integer)?
+slope_model2 <- NULL
+```
+
+
+ 
+### 2b) By-hand calculation practice
+
+The population model being estimated with `model2` is $$AdRevenue_i = \beta_0 + \beta_1 log(AdPages)_i + \epsilon_i.$$ What are the summary values you would need to compute the estimated coefficients by hand? Replace each `NULL` value with the necessary calculation of each summary. 
+
+Use functions such as `mean()` and `sum()` to compute these values. Remember that:
+\begin{itemize}
+    \item response is \texttt{data\$AdRevenue}
+    \item predictor is \texttt{lnAdPages}
+\end{itemize}
+
+```{r}
+# compute the summaries needed to use the formulae given in the slides
+mean_of_x <- NULL
+mean_of_y <- NULL
+sum_x_times_y <- NULL
+sum_x_squared <- NULL
+
+# extracts the sample size from the data
+n <- length(data$AdRevenue)
+```
+
+
+
+## ACTIVITY 3
+
+### 3a) Comparing Group Means using Simple Linear Regression
+
+We will create a categorical predictor that groups magazines in this dataset into two groups: one will include magazines with at least 1000 pages devoted to ads, and the other will include magazines with fewer than 1000 pages devoted to ads.
+
+To create this categorical/indicator variable, we will use an `ifelse()` function which first asks a question with a yes or no answer, then asks what it should do if the answer is yes, then what it should do if the answer is no. So the syntax of this function is `ifelse(question, value if yes, value if no)`. This function gets applied to each row in our data (i.e. each magazine) and gives us a new variable.
+
+In this example, we ask \emph{"does this magazine have at least 1000 pages for ads?"}, or as code `data$AdPages >= 1000`. If yes, we label it as 1. If not, we label it as 0.  
+Complete the code chunk below by
+\begin{enumerate}
+  \item creating the group variable \texttt{AdGroup} by replacing \texttt{NULL} with the appropriate \texttt{ifelse()} statement
+  \item fitting a simple linear model by replacing \texttt{NULL} in \texttt{model3} with \texttt{AdGroup} as predictor and \texttt{AdRevenue} as response
+  \item replacing \texttt{NULL} in \texttt{slope\_model3} with the estimated slope from the output, rounded to the nearest integer.
+\end{enumerate}  
+```{r}
+# create the AdGroup categorical variable using ifelse()
+AdGroup <- NULL
+table(AdGroup)
+
+# fit the simple linear model with response AdRevenue and predictor AdGroup
+model3 <- NULL
+
+# what is the slope of AdGroup in model3 (rounded to nearest integer)?
+slope_model3 <- NULL
+```
+
+
+### 3b) Interpreting coefficients
+
+**Question: What is the interpretation of the intercept in model1 (from Activity 1b)? Does this interpretation make sense contextually?**  
+  
+TYPE YOUR ANSWER BELOW:     
+
+
+**Question: What is the interpretation of the slope in model2 (from Activity 2a)?**  
+  
+TYPE YOUR ANSWER BELOW:     
+ 
+  
+**Question: What is the interpretation of the slope in model3 (from Activity 3a)?** 
+
+TYPE YOUR ANSWER BELOW:  
+
+
+
+------------
+END OF WORKSHEET - BE SURE TO SUBMIT YOUR WORKSHEET ON MARKUS TO RECEIVE COMPLETION CREDIT
